@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sala de Masajes | Bienestar Integral</title>
+  <style>
+    :root {
+      --med-blue: #0f4c81;
+      --med-blue-soft: #2f7ebf;
+      --med-green: #2f9e8f;
+      --mint: #e8f6f4;
+      --ice: #f5fbff;
+      --text: #133140;
+      --white: #ffffff;
+      --shadow: 0 14px 35px rgba(15, 76, 129, 0.18);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      color: var(--text);
+      background: radial-gradient(circle at 8% 10%, #dff3ff 0%, #f8fcff 42%, #eef9f7 100%);
+      line-height: 1.6;
+    }
+
+    .bg-shape {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(2px);
+      z-index: -1;
+      opacity: 0.32;
+    }
+
+    .shape-1 {
+      width: 420px;
+      height: 420px;
+      background: #a7d9ff;
+      top: -160px;
+      right: -90px;
+    }
+
+    .shape-2 {
+      width: 330px;
+      height: 330px;
+      background: #a9e6dd;
+      bottom: -140px;
+      left: -90px;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(255, 255, 255, 0.93);
+      backdrop-filter: blur(6px);
+      border-bottom: 1px solid rgba(15, 76, 129, 0.12);
+    }
+
+    .nav-wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0.9rem 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-weight: 700;
+      color: var(--med-blue);
+      letter-spacing: 0.4px;
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--med-blue), var(--med-green));
+      display: grid;
+      place-items: center;
+      color: var(--white);
+      font-size: 1.05rem;
+      box-shadow: var(--shadow);
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--med-blue);
+      font-weight: 600;
+      margin-left: 0.9rem;
+      padding: 0.4rem 0.55rem;
+      border-radius: 9px;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    nav a:hover {
+      background: var(--mint);
+      color: #0a385f;
+    }
+
+    main {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 1.25rem 1rem 3rem;
+    }
+
+    section {
+      background: rgba(255, 255, 255, 0.93);
+      border-radius: 18px;
+      margin-top: 1.1rem;
+      padding: 1.35rem;
+      border: 1px solid rgba(15, 76, 129, 0.11);
+      box-shadow: 0 8px 20px rgba(15, 76, 129, 0.08);
+    }
+
+    h1,
+    h2,
+    h3 {
+      margin-top: 0;
+      color: var(--med-blue);
+      line-height: 1.2;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 1.2rem;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .hero p {
+      margin-bottom: 1.05rem;
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--mint);
+      color: #0b5d52;
+      padding: 0.35rem 0.7rem;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 0.65rem;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 0.7rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      padding: 0.72rem 1rem;
+      border-radius: 10px;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      display: inline-block;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--med-blue), var(--med-blue-soft));
+      color: var(--white);
+      box-shadow: var(--shadow);
+    }
+
+    .btn-secondary {
+      background: #e5f3ff;
+      color: var(--med-blue);
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .hero-card {
+      background: linear-gradient(160deg, #f4fcff, #e9f8f5);
+      border: 1px solid rgba(47, 158, 143, 0.25);
+      border-radius: 14px;
+      padding: 1rem;
+    }
+
+    .hero-card ul {
+      margin: 0.4rem 0 0;
+      padding-left: 1.1rem;
+    }
+
+    .slideshow-wrap {
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      min-height: 320px;
+      background: #dcedf9;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transition: opacity 0.9s ease;
+    }
+
+    .slide.active {
+      opacity: 1;
+    }
+
+    .slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .slide-caption {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 0.9rem 1rem;
+      background: linear-gradient(to top, rgba(7, 32, 53, 0.82), rgba(7, 32, 53, 0));
+      color: var(--white);
+      font-size: 0.96rem;
+      font-weight: 600;
+    }
+
+    .slide-controls {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      padding: 0 0.45rem;
+      pointer-events: none;
+    }
+
+    .slide-btn {
+      pointer-events: auto;
+      width: 38px;
+      height: 38px;
+      border: none;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.88);
+      color: var(--med-blue);
+      font-size: 1.2rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .dots {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0.55rem;
+      display: flex;
+      justify-content: center;
+      gap: 0.4rem;
+      z-index: 3;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255, 255, 255, 0.55);
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .dot.active {
+      background: #ffffff;
+      transform: scale(1.14);
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.9rem;
+    }
+
+    .service {
+      background: var(--ice);
+      border: 1px solid rgba(47, 126, 191, 0.18);
+      border-radius: 12px;
+      padding: 1rem;
+    }
+
+    .service h3 {
+      font-size: 1.06rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .service p {
+      margin: 0;
+      font-size: 0.95rem;
+    }
+
+    .about-box {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .info {
+      background: var(--ice);
+      border-radius: 12px;
+      border: 1px solid rgba(15, 76, 129, 0.12);
+      padding: 1rem;
+    }
+
+    footer {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0.9rem 1rem 2rem;
+      font-size: 0.92rem;
+      color: #39617e;
+      text-align: center;
+    }
+
+    @media (max-width: 950px) {
+      .hero {
+        grid-template-columns: 1fr;
+      }
+
+      .services-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .about-box {
+        grid-template-columns: 1fr;
+      }
+
+      .slideshow-wrap {
+        min-height: 280px;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .nav-wrap {
+        flex-direction: column;
+      }
+
+      nav a {
+        margin: 0.15rem;
+        display: inline-block;
+      }
+
+      .services-grid {
+        grid-template-columns: 1fr;
+      }
+
+      section {
+        padding: 1rem;
+      }
+
+      .slideshow-wrap {
+        min-height: 235px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-shape shape-1" aria-hidden="true"></div>
+  <div class="bg-shape shape-2" aria-hidden="true"></div>
+
+  <header>
+    <div class="nav-wrap">
+      <div class="brand">
+        <span class="brand-mark">M</span>
+        <span>Sala de Masajes Vida Serena</span>
+      </div>
+      <nav>
+        <a href="#inicio">Inicio</a>
+        <a href="#galeria">Galeria</a>
+        <a href="#servicios">Servicios</a>
+        <a href="#nosotros">Nosotros</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="inicio" class="hero">
+      <div>
+        <span class="badge">Relajacion profesional con enfoque terapeutico</span>
+        <h1>Tu espacio de calma, salud muscular y bienestar profundo</h1>
+        <p>
+          En Vida Serena combinamos tecnicas de masaje terapeutico, relajante y deportivo para ayudarte
+          a reducir dolor, liberar tensiones y recuperar energia.
+        </p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="#contacto">Reservar cita</a>
+          <a class="btn btn-secondary" href="#servicios">Ver servicios</a>
+        </div>
+      </div>
+      <div class="hero-card">
+        <h3>Beneficios principales</h3>
+        <ul>
+          <li>Alivio de contracturas y estres acumulado.</li>
+          <li>Mejora de movilidad y circulacion.</li>
+          <li>Atencion personalizada en un ambiente higienico.</li>
+          <li>Protocolos de cuidado y limpieza con estandar medico.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="galeria">
+      <h2>Slideshow de nuestra sala</h2>
+      <p>Conoce el ambiente de tranquilidad y confianza donde cuidamos tu bienestar.</p>
+
+      <div class="slideshow-wrap" aria-label="Slideshow de imagenes">
+        <div class="slide active">
+          <img src="https://images.unsplash.com/photo-1519823551278-64ac92734fb1?auto=format&fit=crop&w=1400&q=80" alt="Camilla de masaje con ambiente relajante" />
+          <div class="slide-caption">Cabinas privadas con iluminacion suave y aromaterapia.</div>
+        </div>
+        <div class="slide">
+          <img src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=1400&q=80" alt="Terapeuta aplicando masaje en espalda" />
+          <div class="slide-caption">Tecnicas terapeuticas para espalda, cuello y hombros.</div>
+        </div>
+        <div class="slide">
+          <img src="https://images.unsplash.com/photo-1470259078422-826894b933aa?auto=format&fit=crop&w=1400&q=80" alt="Sala limpia de estilo medico y moderno" />
+          <div class="slide-caption">Espacios higienizados y equipados para tu comodidad.</div>
+        </div>
+
+        <div class="slide-controls" aria-hidden="false">
+          <button class="slide-btn" id="prevBtn" aria-label="Anterior">&#10094;</button>
+          <button class="slide-btn" id="nextBtn" aria-label="Siguiente">&#10095;</button>
+        </div>
+
+        <div class="dots" id="dots"></div>
+      </div>
+    </section>
+
+    <section id="servicios">
+      <h2>Lista de servicios</h2>
+      <div class="services-grid">
+        <article class="service">
+          <h3>Masaje Relajante Integral</h3>
+          <p>Sesiones enfocadas en disminuir ansiedad, fatiga y tension diaria.</p>
+        </article>
+        <article class="service">
+          <h3>Masaje Descontracturante</h3>
+          <p>Trabajo profundo en zonas con nudos musculares y dolor cronico.</p>
+        </article>
+        <article class="service">
+          <h3>Masaje Deportivo</h3>
+          <p>Ideal antes o despues de actividad fisica para mejorar rendimiento.</p>
+        </article>
+        <article class="service">
+          <h3>Drenaje Linfatico Manual</h3>
+          <p>Tecnica suave para estimular circulacion y reducir retencion de liquidos.</p>
+        </article>
+        <article class="service">
+          <h3>Masaje Prenatal</h3>
+          <p>Acompanamiento corporal para embarazadas con enfoque seguro.</p>
+        </article>
+        <article class="service">
+          <h3>Reflexologia Podal</h3>
+          <p>Estimulo de puntos reflejos para equilibrar cuerpo y mente.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="nosotros">
+      <h2>Nosotros</h2>
+      <div class="about-box">
+        <div class="info">
+          <h3>Compromiso con tu salud</h3>
+          <p>
+            Somos un equipo de terapeutas con formacion en anatomia, cuidados posturales y tecnicas
+            manuales certificadas. Nuestro objetivo es ayudarte a sentirte mejor desde la primera sesion.
+          </p>
+        </div>
+        <div class="info">
+          <h3>Atencion humana y profesional</h3>
+          <p>
+            Cada tratamiento inicia con una breve evaluacion para adaptar la intensidad y el enfoque del masaje
+            a tus necesidades concretas.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contacto">
+      <h2>Contacto y reservas</h2>
+      <p>
+        Telefono: +34 600 123 456<br />
+        Correo: citas@vidaserena.com<br />
+        Direccion: Avenida Bienestar 123, Centro Salud y Relax
+      </p>
+      <a class="btn btn-primary" href="#inicio">Volver al inicio</a>
+    </section>
+  </main>
+
+  <footer>
+    Sitio web desarrollado por Uchihamicrosystems.
+  </footer>
+
+  <script>
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    const dotsWrap = document.getElementById('dots');
+    const nextBtn = document.getElementById('nextBtn');
+    const prevBtn = document.getElementById('prevBtn');
+    let current = 0;
+    let timerId;
+
+    function renderDots() {
+      dotsWrap.innerHTML = '';
+      slides.forEach((_, index) => {
+        const dot = document.createElement('button');
+        dot.className = index === current ? 'dot active' : 'dot';
+        dot.setAttribute('aria-label', 'Ir a diapositiva ' + (index + 1));
+        dot.addEventListener('click', () => {
+          current = index;
+          updateSlides();
+          restartAuto();
+        });
+        dotsWrap.appendChild(dot);
+      });
+    }
+
+    function updateSlides() {
+      slides.forEach((slide, index) => {
+        slide.classList.toggle('active', index === current);
+      });
+      renderDots();
+    }
+
+    function nextSlide() {
+      current = (current + 1) % slides.length;
+      updateSlides();
+    }
+
+    function prevSlide() {
+      current = (current - 1 + slides.length) % slides.length;
+      updateSlides();
+    }
+
+    function startAuto() {
+      timerId = setInterval(nextSlide, 4300);
+    }
+
+    function restartAuto() {
+      clearInterval(timerId);
+      startAuto();
+    }
+
+    nextBtn.addEventListener('click', () => {
+      nextSlide();
+      restartAuto();
+    });
+
+    prevBtn.addEventListener('click', () => {
+      prevSlide();
+      restartAuto();
+    });
+
+    updateSlides();
+    startAuto();
+  </script>
+</body>
+</html>
